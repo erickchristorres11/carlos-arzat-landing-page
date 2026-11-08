@@ -11,9 +11,11 @@ Archivos pendientes del cliente
    Ponerla en main.js, variable AGENDA_URL. Mientras esté vacía,
    "Agenda cita" abre WhatsApp con un mensaje para agendar.
 
-3. Correo que recibe las solicitudes del formulario
-   main.js, variable LEAD_EMAIL (hoy: erickarzat11@gmail.com, de prueba).
-   Al cambiarlo, el primer envío pide activar el formulario desde ese correo.
+3. Formulario "Recibe tu proyección" (EmailJS)
+   main.js, objeto EMAILJS: publicKey (ya puesta), serviceId y templateId.
+   El correo que recibe las solicitudes se define en la plantilla de EmailJS
+   (campo "To Email"); hoy de prueba: erickarzat11@gmail.com.
+   Ver EMAILJS-PLANTILLA.txt para el contenido de la plantilla.
 
 4. Aviso de privacidad (obligatorio por la LFPDPPP antes de recibir datos reales).
 

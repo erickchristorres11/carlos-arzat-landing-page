@@ -1,0 +1,42 @@
+Plantilla de EmailJS para el formulario "Recibe tu proyección"
+==============================================================
+
+En el panel de EmailJS (dashboard.emailjs.com):
+
+1. Email Services > Add New Service > Gmail
+   Conecta la cuenta de Gmail que enviará los correos.
+   Copia el "Service ID" (ej. service_ab12cd3) y pégalo en main.js:
+   EMAILJS.serviceId
+
+2. Email Templates > Create New Template
+   Copia el "Template ID" (ej. template_xy98zw7) y pégalo en main.js:
+   EMAILJS.templateId
+
+   Configura la plantilla así:
+
+   Subject:
+     Nueva solicitud de proyección: {{nombre}}
+
+   To Email:
+     erickarzat11@gmail.com        (de prueba; luego el correo de Carlos)
+
+   From Name:
+     Sitio Carlos Arzat
+
+   Reply To:
+     {{correo}}                    (al responder, le escribes directo a la persona)
+
+   Content (cuerpo del correo):
+
+     Nueva solicitud desde el sitio web ({{fecha}})
+
+     Nombre completo: {{nombre}}
+     Correo: {{correo}}
+     Edad: {{edad}}
+     Profesión: {{profesion}}
+     Teléfono (WhatsApp): {{lada}} {{telefono}}
+     Inversión mensual estimada: {{inversion}}
+     Ingresos mensuales: {{ingresos}}
+
+Variables disponibles: nombre, correo, edad, profesion, lada, telefono,
+telefono_completo, inversion, ingresos, fecha.

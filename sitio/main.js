@@ -173,11 +173,15 @@
   }
   bind(['pro-ingreso', 'pro-anos', 'pro-deudas', 'pro-edu', 'pro-finales', 'pro-tienes'], proteccion);
 
-  /* ---------- 4b. Solicitud de asesoría por correo ----------
-     Se envía con FormSubmit (formsubmit.co), sin servidor propio.
-     El primer envío dispara un correo de activación a LEAD_EMAIL: hay que confirmarlo
-     una vez y desde entonces cada solicitud llega como tabla al correo. */
-  var LEAD_EMAIL = 'erickarzat11@gmail.com'; // correo de prueba; cambiar por el de Carlos
+  /* ---------- 4b. Solicitud de asesoría por correo (EmailJS) ----------
+     Se envía con la API de EmailJS (emailjs.com), sin servidor propio.
+     El correo destino se define en la plantilla de EmailJS ("To Email"), no aquí.
+     La public key es pública por diseño: EmailJS la usa para identificar la cuenta. */
+  var EMAILJS = {
+    publicKey: 'HuzfgKVvMAa4BA2vi',
+    serviceId: 'service_raz61sh',   // Email Services en el panel de EmailJS
+    templateId: 'template_4e0owox'  // Email Templates en el panel de EmailJS
+  };
   var form = $('lead-form');
   var submitBtn = $('lf-submit'), status = $('lf-status');
   var ingresosSel = $('lf-ingresos'), warn = $('lf-warn');
@@ -248,51 +252,54 @@
     if (form.elements._honey.value) return; // bot
 
     var f = form.elements;
-    var data = {
-      'Nombre completo': f.nombre.value.trim(),
-      'Correo': f.email.value.trim(),
-      'Edad': f.edad.value,
-      'Profesión': f.profesion.value.trim(),
-      'Teléfono': f.lada.value + ' ' + f.telefono.value,
-      'Inversión mensual estimada': f.inversion.value + ' MXN',
-      'Ingresos mensuales': f.ingresos.value + ' MXN',
-      email: f.email.value.trim(), // FormSubmit lo usa como "responder a"
-      _subject: 'Nueva solicitud de proyección de retiro: ' + f.nombre.value.trim(),
-      _template: 'table',
-      _captcha: 'false'
+    // Variables de la plantilla de EmailJS: {{nombre}}, {{correo}}, {{edad}}, etc.
+    var params = {
+      nombre: f.nombre.value.trim(),
+      correo: f.email.value.trim(),
+      edad: f.edad.value,
+      profesion: f.profesion.value.trim(),
+      lada: f.lada.value,
+      telefono: f.telefono.value,
+      telefono_completo: f.lada.value + ' ' + f.telefono.value,
+      inversion: f.inversion.value + ' MXN',
+      ingresos: f.ingresos.value + ' MXN',
+      fecha: new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })
     };
+
+    if (!EMAILJS.serviceId || !EMAILJS.templateId) {
+      status.className = 'lf-status bad';
+      status.textContent = 'El formulario aún no está conectado: falta configurar el servicio y la plantilla de EmailJS.';
+      if (window.console) console.warn('EmailJS: faltan serviceId y templateId en main.js');
+      return;
+    }
 
     submitBtn.setAttribute('aria-busy', 'true');
     submitBtn.textContent = 'Enviando…';
     status.className = 'lf-status';
     status.textContent = '';
 
-    fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, {
+    fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: EMAILJS.serviceId,
+        template_id: EMAILJS.templateId,
+        user_id: EMAILJS.publicKey,
+        template_params: params
+      })
     })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw j; return j; }); })
+      .then(function (r) { return r.text().then(function (t) { if (!r.ok) throw new Error(r.status + ' ' + t); return t; }); })
       .then(function () {
         form.reset();
         warn.hidden = true;
+        submitBtn.disabled = false;
         status.className = 'lf-status ok';
-        status.textContent = 'Listo, ' + data['Nombre completo'].split(' ')[0] + '. Recibí tu solicitud y te escribo por WhatsApp para agendar.';
+        status.textContent = 'Listo, ' + params.nombre.split(' ')[0] + '. Recibí tu solicitud y te escribo por WhatsApp para agendar.';
       })
       .catch(function (err) {
-        // FormSubmit responde success:false con un mensaje; lo dejamos en la consola para diagnosticar
-        var msg = (err && err.message) ? String(err.message) : String(err || '');
-        if (window.console) console.warn('FormSubmit:', err);
+        // EmailJS responde con un código y un texto (p. ej. "400 The template ID is invalid"); queda en la consola
+        if (window.console) console.warn('EmailJS:', err && err.message ? err.message : err);
         status.className = 'lf-status bad';
-        if (/activat/i.test(msg)) {
-          // Primer envío: FormSubmit mandó el correo de activación a LEAD_EMAIL
-          status.textContent = 'Formulario pendiente de activación: revisa la bandeja de ' + LEAD_EMAIL + ' (y spam), confirma el correo de FormSubmit y vuelve a enviar.';
-          return;
-        }
-        if (location.protocol === 'file:' || /web server/i.test(msg)) {
-          status.textContent = 'El formulario solo funciona con la página publicada o servida desde un servidor web, no abriendo el archivo directamente.';
-          return;
-        }
         status.innerHTML = 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbeme directo por <a href="https://wa.me/529991392123" target="_blank" rel="noopener">WhatsApp</a>.';
       })
       .then(function () {

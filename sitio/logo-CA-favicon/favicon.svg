@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Logo CA</title>
+  <g id="fondo"><rect id="fondo-cuadro" width="512" height="512" fill="#1B285C"/></g>
+  <g id="chevrons">
+    <path id="banda-superior" fill="#D4993F" d="M298.0,29.0 L430.0,29.0 L144.0,315.0 L78.0,249.0 Z"/>
+    <path id="brazo-inferior" fill="#D4993F" d="M182.0,357.0 L244.0,295.0 L432.0,483.0 L308.0,483.0 Z"/>
+    <path id="brazo-medio" fill="#D4993F" d="M290.0,249.0 L426.0,249.0 L250.0,425.0 L182.0,357.0 Z"/>
+    <path id="pliegue-sombra" fill="#8F6420" d="M182.0,357.0 L244.0,295.0 L312.0,363.0 L250.0,425.0 Z"/>
+  </g>
+  <g id="letra-C" fill="#FFFFFF">
+    <path id="C-cuerpo" d="M246.74,107.33 A92.0,98.0 0 1 0 260.27,233.8 L257.33,228.88 A78.78998403442722,89.2 0 1 1 245.74,113.76 Z"/>
+    <circle id="C-bola" cx="249.74" cy="116.63" r="12.4"/>
+  </g>
+  <g id="letra-A" fill="#FFFFFF">
+    <path id="A-pierna-izq" d="M292.0,202.0 L211.4,389.0 L216.6,389.0 L285.42,229.32 Z"/>
+    <path id="A-pierna-der" d="M292.0,202.0 L381.85,389.0 L362.15,389.0 L282.68,223.62 Z"/>
+    <path id="A-barra" d="M239.99,325.0 L332.4,325.0 L336.24,333.0 L236.54,333.0 Z"/>
+    <path id="A-serifas-punta" d="M217.26,375.4 Q211.4,389.0 189.4,389.0 L213.74,389.0 L219.6,375.4 Z M222.46,375.4 Q216.6,389.0 238.6,389.0 L214.26,389.0 L220.12,375.4 Z M353.98,372.0 Q362.15,389.0 338.15,389.0 L365.15,389.0 L356.98,372.0 Z M373.68,372.0 Q381.85,389.0 407.85,389.0 L378.85,389.0 L370.68,372.0 Z"/>
+  </g>
+</svg>

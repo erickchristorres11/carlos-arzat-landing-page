@@ -72,9 +72,11 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .nav a:not(.mono)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
 .nav a:not(.mono):hover::after{transform:scaleX(1)}
 @media (max-width:720px){
-  .nav ul{gap:16px}
-  .nav li:nth-child(n+2):not(:last-child){display:none}
-  .nav a:not(.mono){font-size:15px}
+  .nav{gap:16px}
+  .nav nav{min-width:0}
+  .nav ul{gap:16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav a:not(.mono){font-size:14.5px}
   .mono{font-size:32px}
 }
 
@@ -139,7 +141,7 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .alt-actions a{color:var(--blue-deep);font-weight:500}
 
 /* Credenciales al pie de la tarjeta */
-.creds{grid-area:creds;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);position:relative;z-index:2;background:var(--hero-bg);border-radius:0 0 24px 24px}
+.creds{grid-area:creds;display:grid;grid-template-columns:1fr 1fr 2.2fr;border-top:1px solid var(--line);position:relative;z-index:2;background:var(--hero-bg);border-radius:0 0 24px 24px}
 .creds div{padding:22px clamp(18px,2.2vw,32px) 24px}
 .creds div + div{border-left:1px solid var(--line)}
 .creds div:first-child{padding-left:clamp(28px,6.6vw,96px)}
@@ -147,14 +149,14 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .creds dd{margin-top:4px;font:600 clamp(18px,1.5vw,22px)/1.25 var(--serif);color:var(--head);font-variant-numeric:lining-nums tabular-nums}
 
 @media (max-width:1000px){
-  .hero-card{grid-template-columns:1fr;grid-template-areas:"photo" "copy" "creds"}
-  .intro-video{align-self:start;width:min(84%,360px);margin:-48px auto 0}
+  .hero-card{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "creds"}
+  .intro-video{align-self:start;width:min(84%,360px);margin:0 auto 36px}
   .iv-frame{flex:none;min-height:0;aspect-ratio:4 / 5}
   .hero-copy{padding:36px 28px 40px;max-width:none}
   .creds{grid-template-columns:1fr 1fr}
   .creds div:first-child{padding-left:28px}
   .creds div:nth-child(3){border-left:0;padding-left:28px}
-  .creds div:nth-child(n+3){border-top:1px solid var(--line)}
+  .creds div:nth-child(n+3){border-top:1px solid var(--line);grid-column:1 / -1}
 }
 @media (max-width:520px){
   .hero{padding-top:64px}
@@ -206,10 +208,15 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .money b{font:600 24px/1.2 var(--serif);color:var(--c)}
 .money input{width:100%;min-width:0;border:0;background:transparent;outline:0;padding:4px 0 8px;
   font:600 clamp(24px,2.1vw,30px)/1.1 var(--serif);color:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.money select{width:100%;min-width:0;border:0;outline:0;padding:4px 26px 8px 0;cursor:pointer;
+  -webkit-appearance:none;appearance:none;border-radius:0;
+  font:600 clamp(20px,1.8vw,26px)/1.1 var(--serif);color:var(--head);
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23716966' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 4px center}
+.pair.nac{grid-template-columns:1.4fr 1fr;margin-top:2px}
 .hint{font-size:13px;line-height:1.55;color:var(--mute)}
 
 .range{display:block}
-.range output{font:600 16px/1 var(--sans);color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.range output,.field output{font:600 16px/1 var(--sans);color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
 .range input{width:100%;margin:12px 0 0;-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;--p:50%}
 .range input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--c) var(--p),#e7e2df var(--p))}
 .range input::-moz-range-track{height:6px;border-radius:6px;background:#e7e2df}
@@ -231,7 +238,7 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .out-rows dt i{width:10px;height:10px;border-radius:3px;flex:none}
 .out-rows dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .out-rows .minus dd::before{content:"− "}
-.out-note{margin-top:4px;font-size:12.5px;line-height:1.5;color:#fff;opacity:.92}
+.out-note{margin-top:4px;font-size:13px;line-height:1.5;color:#fff}
 .out-cta{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;
   background:var(--white);color:var(--c-deep);text-decoration:none;font-weight:600;font-size:16px;padding:17px 20px;border-radius:12px;
   transition:transform .4s var(--ease-out), box-shadow .4s var(--ease-out)}
@@ -239,7 +246,8 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .out-cta svg{transition:transform .3s var(--ease-arrow)}
 .out-cta:hover svg{transform:translateX(4px)}
 .calc-out :focus-visible{outline-color:#fff}
-.out-fine{margin-top:14px;font-size:12px;line-height:1.5;color:#fff;opacity:.88}
+.out-flag{margin-top:12px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13.5px;font-weight:600;line-height:1.4;color:#fff}
+.out-fine{margin-top:14px;font-size:13px;line-height:1.55;color:#fff}
 
 /* Gráfica apilada del retiro: Afore abajo, PPR encima */
 .stack{margin-top:22px;width:100%;height:110px;display:block}
@@ -289,7 +297,7 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 }
 
 /* Análisis de negocio: pareja azul de la referencia */
-.plan-biz{--bg:#e8edfd;--c:#2a34c6;--c-deep:#1d2590;background:var(--bg)}
+.plan-biz{--bg:var(--hero-bg);--c:#2a34c6;--c-deep:#1d2590;background:var(--bg)}
 .biz-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--white);border-radius:20px;overflow:hidden;counter-reset:bz;
   box-shadow:0 1px 0 rgba(0,0,0,.03), 0 24px 48px -32px color-mix(in srgb, var(--c) 50%, transparent)}
 .biz-list li{counter-increment:bz;position:relative;padding:clamp(26px,3vw,40px) clamp(24px,3vw,44px) clamp(26px,3vw,40px) clamp(64px,6vw,92px);border-top:1px solid var(--line)}
@@ -413,39 +421,10 @@ html{scrollbar-color:#cfc6c2 var(--white)}
 .about-head p:not(.belief){margin-top:20px;font-size:16.5px;line-height:1.75;color:var(--body);max-width:32em}
 .about-head b{color:var(--head)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.tile{background:var(--fun-bg);color:var(--fun-ink);border-radius:12px;padding:96px 24px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;transition:transform .35s var(--ease-out), box-shadow .35s var(--ease-out)}
+.tile{background:var(--fun-bg);color:var(--fun-ink);border-radius:12px;padding:28px 24px 26px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;transition:transform .35s var(--ease-out), box-shadow .35s var(--ease-out)}
 .tile h3{font:600 22px/1.2 var(--serif);color:inherit;position:relative}
 .tile p{margin-top:8px;font-size:14.5px;line-height:1.6;position:relative}
 
-.t-family::before{
-  /* Tres arcos concéntricos: los tuyos, cubiertos */
-  content:"";position:absolute;right:-36px;top:-36px;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle,transparent 0 16px,var(--blue) 16px 22px,transparent 22px 34px,#7aa3ee 34px 40px,transparent 40px 52px,#b9cff7 52px 58px,transparent 58px);
-}
-.t-chess{}
-.t-chess::before{
-  content:"";position:absolute;right:-1px;top:-1px;width:120px;height:120px;opacity:.9;
-  background:conic-gradient(#b9cff7 25%,transparent 0 50%,#b9cff7 0 75%,transparent 0) 0 0/30px 30px;
-  -webkit-mask:linear-gradient(225deg,#000 30%,transparent 75%);mask:linear-gradient(225deg,#000 30%,transparent 75%);
-}
-.t-chivas{}
-.t-chivas::before{
-  /* Las rayas rojiblancas del club, sin escudo */
-  content:"";position:absolute;inset:0 0 auto auto;width:100%;height:58px;
-  background:repeating-linear-gradient(90deg,#c8102e 0 18px,transparent 18px 36px);
-  -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000 20%,transparent);
-}
-.t-music{}
-.t-music::before{
-  /* Ecualizador estático */
-  content:"";position:absolute;right:22px;top:26px;width:70px;height:40px;
-  background:
-    linear-gradient(var(--blue),var(--blue)) 0 100%/8px 60% no-repeat,
-    linear-gradient(var(--blue),var(--blue)) 15px 100%/8px 100% no-repeat,
-    linear-gradient(var(--blue),var(--blue)) 30px 100%/8px 40% no-repeat,
-    linear-gradient(var(--blue),var(--blue)) 45px 100%/8px 80% no-repeat,
-    linear-gradient(var(--blue),var(--blue)) 60px 100%/8px 30% no-repeat;
-}
 @media (max-width:1000px){.about{grid-template-columns:1fr}}
 @media (max-width:520px){
   .tiles{grid-template-columns:1fr}
@@ -507,3 +486,12 @@ html{scrollbar-color:#cfc6c2 var(--white)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* ---------- 13. Aviso de privacidad ---------- */
+.privacy{padding-block:clamp(56px,6vw,96px);border-top:1px solid var(--line)}
+.privacy h2{font:600 clamp(26px,2.4vw,34px)/1.15 var(--serif)}
+.privacy-body{margin-top:24px;display:grid;gap:14px;max-width:46em;font-size:15px;line-height:1.7;color:var(--body)}
+.privacy-body b{color:var(--head)}
+.privacy-body a,.lf-consent a,.f-base a{color:var(--blue-deep)}
+.f-base a{color:#fff}
+.plan-biz + .lead{border-top:1px solid var(--line)}

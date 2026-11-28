@@ -60,7 +60,7 @@ Contact details:
 
 Constraints:
 - Regulated activity. Show the CNSF credential accurately. Do not promise returns or tax benefits that aren't backed up.
-- If a form that collects personal data is added later, it needs a privacy notice (LFPDPPP). Undecided whether it will be added; for now, contact is by WhatsApp, phone and email.
+- The page now has a lead form ("Recibe tu proyección", sent by EmailJS) that collects personal and financial-range data, so it needs a privacy notice (LFPDPPP). A draft notice is in `index.html` (`#aviso-privacidad`); it still needs legal validation and the owner's full address before real data is collected.
 
 ## Brand Commitments
 

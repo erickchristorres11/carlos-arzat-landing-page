@@ -18,6 +18,9 @@ Archivos pendientes del cliente
    Ver EMAILJS-PLANTILLA.txt para el contenido de la plantilla.
 
 4. Aviso de privacidad (obligatorio por la LFPDPPP antes de recibir datos reales).
+   Ya hay un BORRADOR en index.html (#aviso-privacidad), enlazado desde el formulario y el footer.
+   Falta que Carlos o su asesor legal lo validen y agreguen el domicilio completo del responsable.
+   Hasta entonces el formulario solo envía al correo de prueba.
 
 5. Logotipos de Allianz, AXA y Mapfre con permiso de uso.
 

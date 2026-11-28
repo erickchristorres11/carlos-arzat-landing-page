@@ -95,36 +95,43 @@
   }
 
   /* ---------- 3. Proyección de Afore + PPR ----------
-     Todo en pesos de hoy con rendimientos reales (ya sin inflación).
-     Valor futuro = saldo × (1 + r)^n + aportación × [(1 + r_m)^(12n) − 1] / r_m,
-     con r_m = (1 + r)^(1/12) − 1 (capitalización mensual). */
-  function fv(saldo, mensual, r, years) {
-    var rm = Math.pow(1 + r, 1 / 12) - 1, m = years * 12;
-    var crece = Math.pow(1 + rm, m);
-    return saldo * crece + (rm ? mensual * (crece - 1) / rm : mensual * m);
-  }
+     Mismas fórmulas que el libro "ANF Actualizado - IMSS" (ver retiro-motor.js):
+     Afore con cuotas IMSS sobre el salario, PPR Optimaxx con bono y cargos,
+     y devolución de ISR reinvertida. Cifras nominales. */
+  var M = window.RetiroMotor, hoy = M.hoy();
+  var nacMes = $('nac-mes'), nacAnio = $('nac-anio'), aforeSel = $('afore-sel'), edadRet = $('retiro-edad');
+  ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre',
+   'Octubre', 'Noviembre', 'Diciembre'].forEach(function (m, i) { nacMes.add(new Option(m, i + 1)); });
+  for (var y = hoy.y - 18; y >= hoy.y - 64; y--) nacAnio.add(new Option(y, y));
+  M.afores.forEach(function (a) { aforeSel.add(new Option(a[0], a[0])); });
+  nacMes.value = '1'; nacAnio.value = '1996'; aforeSel.value = 'Coppel';
 
-  var edad = $('edad'), edadRet = $('retiro-edad');
   function retiro() {
-    var e = fill(edad), er = fill(edadRet);
+    var anioN = +nacAnio.value, mesN = +nacMes.value;
+    var e = M.edadActual({ y: anioN, m: mesN - 1, d: 1 }, hoy), er = fill(edadRet);
     // La edad de retiro nunca queda por debajo de la edad actual + 1
     if (er <= e) { er = Math.min(70, e + 1); edadRet.value = er; fill(edadRet); }
-    var n = Math.max(1, er - e);
-    var saldo = readMoney($('afore-saldo')), apoA = readMoney($('afore-apo'));
-    var rA = fill($('afore-r')) / 100, apoP = fill($('ppr-apo')), rP = fill($('ppr-r')) / 100;
+    var apoP = fill($('ppr-apo')), plazo = fill($('ppr-plazo')), rP = fill($('ppr-r')) / 100;
 
-    var afore = fv(saldo, apoA, rA, n), ppr = fv(0, apoP, rP, n), total = afore + ppr;
+    var r = M.proyectar({
+      hoy: hoy, anioNac: anioN, mesNac: mesN, edadRetiro: er,
+      saldoAfore: readMoney($('afore-saldo')), salario: readMoney($('afore-sal')), afore: aforeSel.value,
+      aportPpr: apoP, plazo: plazo, tasaPpr: rP
+    });
+    var n = r.anios, total = r.total;
 
-    $('o-edad').textContent = anosTxt(e);
+    $('o-edad').textContent = anosTxt(r.edad);
     $('o-retiro').textContent = anosTxt(er);
-    $('o-afore-r').textContent = pct(rA * 100);
+    $('o-afore-r').textContent = (r.irn * 100).toFixed(2) + ' %';
     $('o-ppr').textContent = money(apoP);
+    $('o-ppr-plazo').textContent = anosTxt(plazo);
     $('o-ppr-r').textContent = pct(rP * 100);
     $('r-edad-fin').textContent = er;
     $('r-total').textContent = money(total);
     $('r-anos').textContent = anosTxt(n);
-    $('r-afore').textContent = money(afore);
-    $('r-ppr').textContent = money(ppr);
+    $('r-afore').textContent = money(r.afore);
+    $('r-ppr').textContent = money(r.ppr);
+    $('r-isr').textContent = money(r.beneficio);
     $('r-mes').textContent = money(total / 240);
     $('ch-end').textContent = er + ' años';
 
@@ -132,7 +139,7 @@
     var W = 320, H = 120, top = Math.max(total, 1), ptsA = [], ptsT = [];
     for (var i = 0; i <= n; i++) {
       var x = (i / n * W).toFixed(1);
-      var a = fv(saldo, apoA, rA, i), t = a + fv(0, apoP, rP, i);
+      var a = r.serie[i].afore, t = a + r.serie[i].ppr;
       ptsA.push(x + ' ' + (H - a / top * (H - 4)).toFixed(1));
       ptsT.push(x + ' ' + (H - t / top * (H - 4)).toFixed(1));
     }
@@ -140,10 +147,10 @@
     $('ch-ppr').setAttribute('d', 'M' + ptsT.join(' L') + ' L' + ptsA.slice().reverse().join(' L') + ' Z');
 
     $('ret-wa').href = WA + encodeURIComponent(
-      'Hola Carlos, hice la proyección de retiro: tengo ' + e + ' años, quiero retirarme a los ' + er +
+      'Hola Carlos, hice la proyección de retiro: tengo ' + r.edad + ' años, quiero retirarme a los ' + er +
       ' y me gustaría revisar mi Afore y un PPR de ' + money(apoP) + ' al mes.');
   }
-  bind(['edad', 'retiro-edad', 'afore-saldo', 'afore-apo', 'afore-r', 'ppr-apo', 'ppr-r'], retiro);
+  bind(['nac-mes', 'nac-anio', 'retiro-edad', 'afore-saldo', 'afore-sal', 'afore-sel', 'ppr-apo', 'ppr-plazo', 'ppr-r'], retiro);
 
   /* ---------- 4. Suma asegurada por método de necesidades ----------
      Suma = ingreso mensual × 12 × años + deudas + educación + gastos finales − lo que ya tienes. */

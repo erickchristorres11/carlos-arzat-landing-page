@@ -7,6 +7,25 @@
 <meta name="description" content="Carlos Geovanny Arzat Torres, licenciado en Actuaría y agente de seguros certificado por la CNSF. Planeación de finanzas personales, retiro y protección en Mérida, Yucatán.">
 <meta name="theme-color" content="#fcf9f8">
 
+<!-- Favicons -->
+<link rel="icon" href="logo-CA-favicon/favicon.ico" sizes="any">
+<link rel="icon" href="logo-CA-favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo-CA-favicon/apple-touch-icon.png">
+
+<!-- Vista previa al compartir (WhatsApp, Facebook). og:image debe ser URL absoluta:
+     og:image debe ser URL absoluta. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Carlos Arzat">
+<meta property="og:title" content="Carlos Arzat · Actuario y asesor financiero en Mérida">
+<meta property="og:description" content="Tu tranquilidad también se calcula. Planeación de finanzas personales, retiro y protección en Mérida, Yucatán.">
+<meta property="og:url" content="https://carlosarzat.vercel.app/">
+<meta property="og:image" content="https://carlosarzat.vercel.app/logo-CA-favicon/logo-CA-2048.png">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="2048">
+<meta property="og:image:alt" content="Logo de Carlos Arzat">
+<meta name="twitter:card" content="summary">
+
 <!-- Tipografía de la referencia (dineshrevunuru.com): Playfair Display para saludos y títulos, Poppins para todo lo demás -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +45,6 @@
       <li><a href="#retiro">Retiro</a></li>
       <li><a href="#proteccion">Protección</a></li>
       <li><a href="#negocio">Negocio</a></li>
-      <li><a href="#metodo">Método</a></li>
       <li><a href="#contacto-opciones">Contacto</a></li>
     </ul>
   </nav>
@@ -82,8 +100,7 @@
       <dl class="creds">
         <div><dt>Licenciatura en Actuaría</dt><dd>Cédula 12355703</dd></div>
         <div><dt>Certificación CNSF</dt><dd>C371460</dd></div>
-        <div><dt>Experiencia en proyecciones</dt><dd>6 años</dd></div>
-        <div><dt>Patrimonio asesorado</dt><dd>+$10 millones MXN</dd></div>
+        <div class="cred-exp"><dt>Experiencia</dt><dd>6 años de experiencia en Finanzas Corporativas y +10M asesorando a Clientes a alcanzar sus objetivos</dd></div>
       </dl>
     </div>
   </section>
@@ -91,7 +108,7 @@
   <!-- ============ LEMA ============ -->
   <section class="motto wrap" aria-label="Lema">
     <blockquote class="seq">
-      <p>Nadie planea fracasar, sin embargo, muchos fracasan <em>por no planear.</em></p>
+      <p>Tu tranquilidad <em>también se calcula.</em></p>
     </blockquote>
   </section>
 
@@ -107,11 +124,13 @@
 
       <div class="calc seq" id="calc-ret">
         <form class="calc-in" aria-label="Datos para la proyección de retiro" onsubmit="return false">
-          <label class="range">
-            <span>Edad actual <output id="o-edad">30 años</output></span>
-            <input id="edad" type="range" min="18" max="64" step="1" value="30">
-            <span class="ends" aria-hidden="true"><i>18</i><i>64</i></span>
-          </label>
+          <div class="field">
+            <span>Fecha de nacimiento <output id="o-edad">30 años</output></span>
+            <div class="pair nac">
+              <span class="money sel"><select id="nac-mes" aria-label="Mes de nacimiento"></select></span>
+              <span class="money sel"><select id="nac-anio" aria-label="Año de nacimiento"></select></span>
+            </div>
+          </div>
           <label class="range">
             <span>Edad de retiro <output id="o-retiro">65 años</output></span>
             <input id="retiro-edad" type="range" min="55" max="70" step="1" value="65">
@@ -123,38 +142,44 @@
             <div class="pair">
               <label class="field">
                 <span>Saldo actual</span>
-                <span class="money"><b aria-hidden="true">$</b><input id="afore-saldo" type="text" inputmode="numeric" autocomplete="off" value="150,000"></span>
+                <span class="money"><b aria-hidden="true">$</b><input id="afore-saldo" type="text" inputmode="numeric" autocomplete="off" value="0"></span>
               </label>
               <label class="field">
-                <span>Aportación mensual</span>
-                <span class="money"><b aria-hidden="true">$</b><input id="afore-apo" type="text" inputmode="numeric" autocomplete="off" value="1,500"></span>
+                <span>Salario mensual bruto</span>
+                <span class="money"><b aria-hidden="true">$</b><input id="afore-sal" type="text" inputmode="numeric" autocomplete="off" value="10,000"></span>
               </label>
             </div>
-            <p class="hint">Ambos datos vienen en tu estado de cuenta. La aportación incluye la tuya, la de tu patrón y la del gobierno.</p>
-            <label class="range">
-              <span>Rendimiento real supuesto <output id="o-afore-r">4.0 %</output></span>
-              <input id="afore-r" type="range" min="1" max="6" step="0.5" value="4">
+            <p class="hint">El saldo viene en tu estado de cuenta. Con tu salario calculamos lo que aportan tu patrón, tú y el gobierno, como marca la Ley del IMSS.</p>
+            <label class="field">
+              <span>Tu AFORE <output id="o-afore-r">5.39 %</output></span>
+              <span class="money sel"><select id="afore-sel"></select></span>
             </label>
           </fieldset>
 
           <fieldset class="block">
             <legend>Plan Personal de Retiro (PPR)</legend>
             <label class="range">
-              <span>Aportación mensual <output id="o-ppr">$2,500</output></span>
-              <input id="ppr-apo" type="range" min="0" max="20000" step="500" value="2500">
+              <span>Aportación mensual <output id="o-ppr">$2,000</output></span>
+              <input id="ppr-apo" type="range" min="0" max="20000" step="500" value="2000">
               <span class="ends" aria-hidden="true"><i>$0</i><i>$20,000</i></span>
             </label>
             <label class="range">
-              <span>Rendimiento real supuesto <output id="o-ppr-r">5.0 %</output></span>
-              <input id="ppr-r" type="range" min="1" max="8" step="0.5" value="5">
+              <span>Plazo de aportación <output id="o-ppr-plazo">25 años</output></span>
+              <input id="ppr-plazo" type="range" min="5" max="25" step="1" value="25">
+              <span class="ends" aria-hidden="true"><i>5</i><i>25</i></span>
+            </label>
+            <label class="range">
+              <span>Rendimiento anual supuesto <output id="o-ppr-r">10.0 %</output></span>
+              <input id="ppr-r" type="range" min="4" max="12" step="0.5" value="10">
             </label>
           </fieldset>
         </form>
 
         <div class="calc-out" aria-live="polite">
-          <p class="out-label">A los <span id="r-edad-fin">65</span> años tendrías</p>
+          <p class="out-label">A los <span id="r-edad-fin">65</span> años podrías tener</p>
           <p class="out-total" id="r-total">$0</p>
-          <p class="out-sub">en pesos de hoy, después de <b id="r-anos">35 años</b> de ahorro</p>
+          <p class="out-sub">en pesos de esa fecha (con inflación), dentro de <b id="r-anos">35 años</b></p>
+          <p class="out-flag">Simulación ilustrativa, no garantizada.</p>
 
           <svg class="stack" id="ret-chart" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-label="Crecimiento del fondo de Afore y del PPR año con año">
             <path class="a-afore" id="ch-afore" d=""/>
@@ -165,12 +190,13 @@
           <dl class="out-rows">
             <div><dt><i class="k-afore"></i>Fondo Afore</dt><dd id="r-afore">$0</dd></div>
             <div><dt><i class="k-ppr"></i>Fondo PPR</dt><dd id="r-ppr">$0</dd></div>
+            <div><dt><i class="k-ppr"></i>Devolución de ISR reinvertida</dt><dd id="r-isr">$0</dd></div>
             <div><dt>Ingreso mensual estimado</dt><dd id="r-mes">$0</dd></div>
           </dl>
           <p class="out-note">El ingreso mensual reparte el fondo en 20 años de retiro, sin rendimiento posterior.</p>
 
           <a class="out-cta" id="ret-wa" href="https://wa.me/529991392123" target="_blank" rel="noopener">Revisar mi retiro con Carlos<svg aria-hidden="true" viewBox="0 0 20 12" width="18" height="11"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <p class="out-fine">Simulación referencial con rendimientos reales (ya descontada la inflación), no garantizados. No incluye comisiones ni impuestos y no constituye asesoría fiscal.</p>
+          <p class="out-fine">Simulación referencial en pesos nominales, no garantizada. Afore: cuotas IMSS (Ley 97) sobre tu salario y el rendimiento neto histórico de tu AFORE menos 2 puntos. PPR: plan con bono de fidelidad y cargos del producto, más la devolución de ISR (Art. 151 LISR) reinvertida. No incluye el ISR al retirar y no constituye asesoría fiscal.</p>
         </div>
       </div>
 
@@ -194,8 +220,8 @@
             <p>Retirar antes de la edad pactada puede implicar penalizaciones y la pérdida de beneficios fiscales. Por eso dimensionamos la aportación a tu capacidad real y separamos tu fondo de emergencia.</p>
           </details>
           <details>
-            <summary>¿Por qué la calculadora usa rendimientos “reales”?</summary>
-            <p>Un rendimiento real ya tiene descontada la inflación. Así el resultado se lee en pesos de hoy: si ves $20,000 al mes, es lo que hoy comprarías con $20,000.</p>
+            <summary>¿Por qué el resultado está en pesos del futuro?</summary>
+            <p>La calculadora usa el mismo método que el análisis de la asesoría: rendimientos nominales, que incluyen la inflación de los próximos años. Para leer la cifra en pesos de hoy, considera que con una inflación cercana al 4 % anual los precios se duplican más o menos cada 18 años.</p>
           </details>
         </div>
 
@@ -273,6 +299,7 @@
           <p class="out-label">Suma asegurada sugerida</p>
           <p class="out-total" id="p-total">$0</p>
           <p class="out-sub">equivale a <b id="p-veces">0 años</b> de tu ingreso</p>
+          <p class="out-flag">Estimación ilustrativa, no garantizada.</p>
 
           <div class="bar" id="pro-bar" aria-hidden="true"><i class="k-ing"></i><i class="k-deu"></i><i class="k-edu"></i><i class="k-fin"></i></div>
 
@@ -508,7 +535,7 @@
 
         <label class="lf-consent">
           <input type="checkbox" name="consentimiento" required>
-          <span>Acepto que Carlos Arzat use estos datos solo para contactarme sobre mi asesoría, conforme al aviso de privacidad.</span>
+          <span>Acepto que Carlos Arzat use estos datos solo para contactarme sobre mi asesoría, conforme al <a href="#aviso-privacidad">aviso de privacidad</a>.</span>
         </label>
         <em class="lf-err lf-err-consent" aria-live="polite"></em>
 
@@ -521,66 +548,19 @@
     </div>
   </section>
 
-  <!-- ============ MÉTODO ============
-       Las tres etapas de una partida de ajedrez: apertura, medio juego y final.
-       El tablero de cada paso marca el avance de la pieza. -->
-  <section class="method" id="metodo" aria-labelledby="t-metodo">
-    <div class="wrap">
-      <header class="sec-head seq">
-        <h2 id="t-metodo">Pensar varias jugadas adelante</h2>
-        <p>Así trabajo tu plan: igual que en el ajedrez, cada movimiento prepara el siguiente.</p>
-      </header>
-
-      <ol class="moves">
-        <li class="move seq">
-          <svg class="board" aria-hidden="true" viewBox="0 0 48 48"><use href="#b"/><rect class="sq-on" x="12" y="36" width="12" height="12"/></svg>
-          <h3><span class="phase">Apertura:</span> conocernos</h3>
-          <p>Hablamos de tu situación financiera con un manejo estricto y confidencial de tu información, para un diagnóstico preciso y una evaluación completa.</p>
-        </li>
-        <li class="move seq">
-          <svg class="board" aria-hidden="true" viewBox="0 0 48 48"><use href="#b"/><rect class="sq-was" x="12" y="36" width="12" height="12"/><rect class="sq-on" x="24" y="12" width="12" height="12"/></svg>
-          <h3><span class="phase">Medio juego:</span> conceptos y prioridades</h3>
-          <p>Ordenamos tus objetivos según tu momento: acumulación, salud, protección o retiro. Primero lo que más pesa hoy.</p>
-        </li>
-        <li class="move seq">
-          <svg class="board" aria-hidden="true" viewBox="0 0 48 48"><use href="#b"/><rect class="sq-was" x="24" y="12" width="12" height="12"/><rect class="sq-on" x="36" y="0" width="12" height="12"/></svg>
-          <h3><span class="phase">Final:</span> plan de acción</h3>
-          <p>Un estudio actuarial y técnico ajustado a tu capacidad real, hasta elegir e implementar la estrategia a tu medida. Y después, seguimiento puntual.</p>
-        </li>
-      </ol>
-    </div>
-    <!-- Tablero base reutilizable (4 × 4) -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs><g id="b"><rect width="48" height="48" fill="#efe7e2"/><path fill="#d9cbc2" d="M12 0h12v12H12zM36 0h12v12H36zM0 12h12v12H0zM24 12h12v12H24zM12 24h12v12H12zM36 24h12v12H36zM0 36h12v12H0zM24 36h12v12H24z"/></g></defs>
-    </svg>
-  </section>
-
-  <!-- ============ SOBRE MÍ ============
-       Las "fun cards" de la referencia: cada tile tiene su propio material. -->
-  <section class="about wrap" id="carlos" aria-labelledby="t-carlos">
-    <div class="about-head seq">
-      <h2 id="t-carlos">Detrás de los números</h2>
-      <p class="belief">“Creo firmemente que la vida es solo una y cada día es una oportunidad para darle mucho más sentido.”</p>
-      <p>Mi enfoque es el máximo servicio y el seguimiento puntual. Trabajo con una idea sencilla: <b>si a ti te va excelente, a mí me va excelente también.</b></p>
-    </div>
-
-    <div class="tiles">
-      <article class="tile t-family seq">
-        <h3>Hombre de familia</h3>
-        <p>Sé lo que significa proteger a los tuyos, porque es lo primero que hago con los míos.</p>
-      </article>
-      <article class="tile t-chess seq">
-        <h3>Ajedrecista</h3>
-        <p>La paciencia del tablero es la misma con la que reviso tu plan.</p>
-      </article>
-      <article class="tile t-chivas seq">
-        <h3>De las Chivas</h3>
-        <p>Aficionado del Club Deportivo Guadalajara, en las buenas y en las malas.</p>
-      </article>
-      <article class="tile t-music seq">
-        <h3>Música en inglés</h3>
-        <p>La que suena mientras corro las proyecciones.</p>
-      </article>
+  <!-- ============ AVISO DE PRIVACIDAD ============
+       BORRADOR con los elementos que pide la LFPDPPP. Pendiente: que Carlos (o su asesor legal) lo valide
+       y agregue el domicilio completo del responsable antes de recibir datos reales. -->
+  <section class="privacy wrap" id="aviso-privacidad" aria-labelledby="t-aviso">
+    <h2 id="t-aviso">Aviso de privacidad</h2>
+    <div class="privacy-body">
+      <p><b>Responsable.</b> Carlos Geovanny Arzat Torres (Carlos Arzat · Asesoría Patrimonial), con domicilio en Mérida, Yucatán, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:carlosgeovanny.arzattorres@gmail.com">carlosgeovanny.arzattorres@gmail.com</a>.</p>
+      <p><b>Datos que recabo.</b> Con el formulario “Recibe tu proyección”: nombre, correo electrónico, edad, profesión, teléfono, rango de ingresos mensuales e inversión mensual estimada. Los rangos de ingresos e inversión son datos patrimoniales y financieros. Las calculadoras de la página funcionan en tu navegador y no envían lo que escribes en ellas.</p>
+      <p><b>Para qué los uso.</b> Solo para contactarte, preparar tu diagnóstico o proyección y darte seguimiento sobre tu asesoría. No los uso para otros fines ni los vendo.</p>
+      <p><b>Consentimiento.</b> Al marcar la casilla del formulario y enviarlo, aceptas expresamente este tratamiento, incluidos los datos patrimoniales y financieros.</p>
+      <p><b>Con quién se comparten.</b> No transfiero tus datos a terceros. La solicitud viaja por EmailJS, un servicio de envío de correo que actúa como proveedor, y llega a mi correo.</p>
+      <p><b>Tus derechos.</b> Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), o revocar tu consentimiento, escribiéndome al correo de contacto. Responderé tu solicitud conforme a la ley.</p>
+      <p><b>Cambios.</b> Si este aviso cambia, publicaré la versión vigente en esta página.</p>
     </div>
   </section>
 
@@ -605,7 +585,7 @@
     </div>
   </div>
   <div class="wrap f-base">
-    <span>© 2026 Carlos Arzat · Asesoría Patrimonial</span>
+    <span>© 2026 Carlos Arzat · Asesoría Patrimonial · <a href="#aviso-privacidad">Aviso de privacidad</a></span>
     <span>Las herramientas de esta página son ilustrativas y no sustituyen un diagnóstico.</span>
   </div>
 </footer>
@@ -627,6 +607,12 @@
   </a>
 </nav>
 
+<script src="retiro-motor.js" defer></script>
 <script src="main.js" defer></script>
+<!-- Vista previa de diseños: solo se carga con ?temas en la URL. Quitar este bloque, themes.css y themes.js al elegir diseño. -->
+<script>if (/[?&]temas/.test(location.search)) {
+  var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'themes.css'; document.head.appendChild(tl);
+  var ts = document.createElement('script'); ts.src = 'themes.js'; document.body.appendChild(ts);
+}</script>
 </body>
 </html>

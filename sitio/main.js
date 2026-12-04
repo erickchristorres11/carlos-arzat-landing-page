@@ -29,11 +29,44 @@
      Botón propio para reproducir; al empezar aparecen los controles nativos. */
   var video = document.getElementById('hero-video');
   var frame = video.parentNode;
+  var load = document.getElementById('iv-load'), bar = document.getElementById('iv-bar');
+  var pctTxt = document.getElementById('iv-pct'), msg = document.getElementById('iv-msg');
+  var label = document.getElementById('iv-label'), RING = 119.4;   // 2π·19
+
+  // Porcentaje descargado (lo que el navegador ya tiene en búfer)
+  function progreso() {
+    var b = video.buffered, d = video.duration;
+    if (!b.length || !d || !isFinite(d)) return;
+    var p = Math.min(100, Math.round(b.end(b.length - 1) / d * 100));
+    load.classList.add('has-pct');
+    bar.style.strokeDashoffset = RING * (1 - p / 100);
+    pctTxt.textContent = p + ' %';
+  }
+  function cargando(si) {
+    frame.classList.toggle('loading', si);
+    if (si) { msg.textContent = 'Cargando video'; progreso(); }
+  }
+
   document.getElementById('iv-play').addEventListener('click', function () {
-    video.controls = true;
-    video.play();
+    if (video.error) video.load();          // reintento tras un error de red
+    cargando(true);
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { if (!video.error) cargando(false); });
   });
-  video.addEventListener('play', function () { frame.classList.add('playing'); });
+  video.addEventListener('progress', progreso);
+  video.addEventListener('waiting', function () { if (frame.classList.contains('playing')) cargando(true); });
+  video.addEventListener('playing', function () {
+    cargando(false);
+    frame.classList.add('playing');
+    video.controls = true;
+    label.textContent = 'Ver video';
+  });
+  video.addEventListener('error', function () {
+    cargando(false);
+    frame.classList.remove('playing');
+    video.controls = false;
+    label.textContent = 'Reintentar';
+  });
   video.addEventListener('ended', function () { frame.classList.remove('playing'); video.controls = false; });
   video.addEventListener('loadedmetadata', function () {
     var t = Math.round(video.duration);

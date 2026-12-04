@@ -1,11 +1,14 @@
 Archivos pendientes del cliente
+(Las rutas como assets/... o main.js son relativas a la carpeta sitio/.)
 
-1. Video de presentación (quién soy, qué hago y cómo lo hago)
-   Reemplazar assets/video-carlos.mp4 con el video de Carlos (mismo nombre).
-   Recomendado: MP4 (H.264), vertical 4:5 o 9:16, menos de 20 MB.
-   Reemplazar también assets/video-carlos-poster.jpg con un cuadro del video
-   (es la imagen que se ve antes de darle play).
-   El video actual es solo de prueba (texto, sin audio).
+1. Video de presentación (quién soy, qué hago y cómo lo hago) — LISTO
+   assets/video-carlos.mp4 es el video de Carlos optimizado (12.5 MB):
+   720x1280, H.264 CRF 25 con tope de 1.8 Mbps, AAC 96 kbps, +faststart.
+   assets/video-carlos-poster.jpg es un cuadro del segundo 7 (720 px).
+   Para recomprimir un video nuevo con los mismos ajustes:
+   ffmpeg -i original.mp4 -vf "scale=720:1280:flags=lanczos" -c:v libx264 -profile:v high -level 4.0
+     -preset slow -crf 25 -maxrate 1800k -bufsize 3600k -pix_fmt yuv420p -c:a aac -b:a 96k
+     -movflags +faststart video-carlos.mp4
 
 2. Liga de agenda (Calendly, Google Calendar, etc.)
    Ponerla en main.js, variable AGENDA_URL. Mientras esté vacía,

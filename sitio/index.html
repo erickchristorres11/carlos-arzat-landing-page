@@ -90,8 +90,20 @@
           <video id="hero-video" src="assets/video-carlos.mp4" poster="assets/video-carlos-poster.jpg" playsinline preload="metadata" aria-label="Video: quién es Carlos Arzat, qué hace y cómo lo hace"></video>
           <button class="iv-play" id="iv-play" type="button" aria-label="Reproducir video de presentación">
             <span class="iv-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-            <span class="iv-label">Ver video</span>
+            <span class="iv-label" id="iv-label">Ver video</span>
           </button>
+          <!-- Aviso mientras el video descarga lo suficiente para empezar (o si se detiene a cargar) -->
+          <div class="iv-load" id="iv-load" role="status" aria-live="polite">
+            <span class="iv-ring" aria-hidden="true">
+              <svg viewBox="0 0 44 44" width="42" height="42">
+                <circle class="iv-track" cx="22" cy="22" r="19"/>
+                <circle class="iv-bar" id="iv-bar" cx="22" cy="22" r="19"/>
+                <g class="iv-arrow"><path d="M22 13v13M16.5 21l5.5 5.5 5.5-5.5"/></g>
+                <path class="iv-tray" d="M15 30.5h14"/>
+              </svg>
+            </span>
+            <span class="iv-msg"><span id="iv-msg">Cargando video</span> <b id="iv-pct"></b></span>
+          </div>
         </div>
         <figcaption>Quién soy, qué hago y cómo lo hago <span id="iv-dur"></span></figcaption>
       </figure>
@@ -609,10 +621,5 @@
 
 <script src="retiro-motor.js" defer></script>
 <script src="main.js" defer></script>
-<!-- Vista previa de diseños: solo se carga con ?temas en la URL. Quitar este bloque, themes.css y themes.js al elegir diseño. -->
-<script>if (/[?&]temas/.test(location.search)) {
-  var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'themes.css'; document.head.appendChild(tl);
-  var ts = document.createElement('script'); ts.src = 'themes.js'; document.body.appendChild(ts);
-}</script>
 </body>
 </html>
